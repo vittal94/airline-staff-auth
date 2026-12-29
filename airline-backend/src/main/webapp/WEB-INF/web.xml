@@ -57,4 +57,24 @@
         <filter-name>XssFilter</filter-name>
         <url-pattern>/api/*</url-pattern>
     </filter-mapping>
+
+    <!-- Error pages -->
+    <error-page>
+        <error-code>404</error-code>
+        <location>/api/error/404</location>
+    </error-page>
+    <error-page>
+        <error-code>500</error-code>
+        <location>/api/error/500</location>
+    </error-page>
+
+    <!-- Session configuration (minimal - we use custom session management) -->
+    <session-config>
+        <session-timeout>30</session-timeout>
+        <cookie-config>
+            <http-only>true</http-only>
+            <secure>true</secure>
+        </cookie-config>
+        <tracking-mode>COOKIE</tracking-mode>
+    </session-config>
 </web-app>
